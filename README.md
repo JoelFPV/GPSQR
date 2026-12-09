@@ -37,7 +37,7 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
 **Works with**
 
-- **EdgeTX color radios** with an **800×480**, **480×272** or **480×320** screen. [Check yours below](#supported-radios).
+- **EdgeTX color radios** with an **800×480**, **480×272**, **480×320** or **320×240** screen. [Check yours below](#supported-radios).
 - **EdgeTX 2.8 or newer.**
 - **CRSF / ELRS** telemetry. Most of the screen degrades gracefully without ELRS.
 - **Betaflight, iNAV and ArduPilot**, detected automatically from the flight-mode string, which is also shown on screen. On ArduPilot, turn on **RC_OPTIONS bit 12** ("Annotate flight mode with * on disarm") so the widget can read arm state from the model — see Troubleshooting.
@@ -48,7 +48,7 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
 ## Supported radios
 
-**GPSQR supports three screen sizes, and refuses anything else** — it prints an unsupported-screen notice rather than draw a layout built for a panel you do not have.
+**GPSQR supports four screen sizes, and refuses anything else** — it prints an unsupported-screen notice rather than draw a layout built for a panel you do not have.
 
 | Resolution | Status | Radios |
 |---|---|---|
@@ -56,7 +56,21 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 | **480×272** | ✅ **tested** | **TX16S MK1/MK2**, X10, X10 Express, X12S, T16, T18, F16, V16, C14 |
 | **480×320** | ✅ **tested** | **TX15**, GX15, PL18 / PL18EV / PL18U, ST16, T15, T15 Pro, T22 |
 | 320×480 (portrait) | ❌ not supported | NV14, EL18, NB4P |
-| 320×240 | ❌ not supported | PA01 |
+| **320×240** | Layout included; **not hardware-tested** | **HelloRadioSky V12 / V12 Max (including CNC Max)**, Flysky PA01 |
+
+---
+
+## HelloRadioSky V12 Max (320×240)
+
+**Use GPSQR 1.2.2 from this fork.** The upstream **1.2.1 release does not support 320×240** and shows `unsupported screen size`, even with a full-screen widget zone. Version 1.2.2 already contains a dedicated compact layout; this fork packages that existing support.
+
+1. Download `GPSQR-1.2.2-320x240.zip` from [this fork's releases](https://github.com/szkocot/GPSQR/releases/latest).
+2. Close GPSQR on the radio, then extract the archive to the SD card root. Replace the old `WIDGETS/GPSQR/main.lua` (the version near the top must read `1.2.2`). Remove any old `main.luac` in that folder so no compiled 1.2.1 copy remains.
+3. Safely eject the SD card and restart the radio, then follow the full-screen setup below: one zone, top bar, flight mode, sliders and trims all OFF.
+
+No firmware change is needed to address the 1.2.1 screen-size rejection. The layout has not been tested on a physical V12 Max or EdgeTX 3.0 RC1; confirm text readability and phone scanning before relying on it in the field.
+
+![Existing 320×240 layout preview](docs/screenshot-320x240.png)
 
 ---
 
@@ -86,7 +100,7 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
    > **If you see `GPSQR — needs a FULL-SCREEN zone`** and a checklist, the zone is too small: one of the toggles above is still on, or the layout has more than one zone. The widget checks the zone it is actually handed, not the radio's resolution — a zone can be full width and still far too short. On an 800×480 radio it needs about 443 px of height.
 
-   > **If you see `GPSQR — unsupported screen size`**, your radio's panel is not one of the three in the table above, and no Screens setting will change that.
+   > **If you see `GPSQR — unsupported screen size`**, your radio's panel is not one of the four supported sizes in the table above, and no Screens setting will change that.
 
 4. **Rebuild the sensor list.** Go to **Model → Telemetry** and use **Delete all**. Then run **Discover new** sensors with the model powered on and the link up, leaving it a few seconds so the slower frames (e.g. GPS) are seen too. Once they are all listed, **reboot the radio**.
 
