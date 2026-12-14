@@ -37,7 +37,7 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
 **Works with**
 
-- **EdgeTX color radios** with an **800×480**, **480×272** or **480×320** screen. [Check yours below](#supported-radios).
+- **EdgeTX color radios** with an **800×480**, **480×272**, **480×320** or **320×240** screen. [Check yours below](#supported-radios).
 - **EdgeTX 2.8 or newer.**
 - **CRSF / ELRS** telemetry. Most of the screen degrades gracefully without ELRS.
 - **Betaflight, iNAV and ArduPilot**, detected automatically from the flight-mode string, which is also shown on screen. On ArduPilot, turn on **RC_OPTIONS bit 12** ("Annotate flight mode with * on disarm") so the widget can read arm state from the model — see Troubleshooting.
@@ -48,15 +48,15 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
 ## Supported radios
 
-**GPSQR supports three screen sizes, and refuses anything else** — it prints an unsupported-screen notice rather than draw a layout built for a panel you do not have.
+**GPSQR supports four screen sizes, and refuses anything else** — it prints an unsupported-screen notice rather than draw a layout built for a panel you do not have.
 
 | Resolution | Status | Radios |
 |---|---|---|
 | **800×480** | ✅ **tested** | RadioMaster TX16S **MK3** — the only EdgeTX radio with this panel |
 | **480×272** | ✅ **tested** | **TX16S MK1/MK2**, X10, X10 Express, X12S, T16, T18, F16, V16, C14 |
 | **480×320** | ✅ **tested** | **TX15**, GX15, PL18 / PL18EV / PL18U, ST16, T15, T15 Pro, T22 |
+| **320×240** | ✅ **tested** | **HelloRadioSky V12 Max**, V12, Flysky PA01 |
 | 320×480 (portrait) | ❌ not supported | NV14, EL18, NB4P |
-| 320×240 | ❌ not supported | PA01 |
 
 ---
 
@@ -69,6 +69,8 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
    ```
 
    No reboot needed — it appears in the widget list as soon as the files are on the card.
+
+   > **Updating from an earlier version? Delete `main.luac` from that folder too**, then restart the radio. EdgeTX runs a compiled copy of the script, `main.luac`, and only rebuilds it when `main.lua` has a newer file date than the copy it was compiled from. Files extracted from a zip keep the date they were packaged with, which can be older than the copy you are replacing — and the radio then keeps running the old version without any warning.
 
 2. **Add a screen.** From the home view, short-press the `[TELE]` key to open the screens editor, then select `+` at the top of the screen to add a new widget screen.
 
@@ -84,9 +86,9 @@ Lost a quad in a field? Point your phone at the radio. GPSQR keeps a live, scann
 
    Then **Setup widgets** → select the zone → choose **GPSQR**.
 
-   > **If you see `GPSQR — needs a FULL-SCREEN zone`** and a checklist, the zone is too small: one of the toggles above is still on, or the layout has more than one zone. The widget checks the zone it is actually handed, not the radio's resolution — a zone can be full width and still far too short. On an 800×480 radio it needs about 443 px of height.
+   > **If you see `GPSQR — needs a FULL-SCREEN zone`** and a checklist, the zone is too small: one of the toggles above is still on, or the layout has more than one zone. The widget checks the zone it is actually handed, not the radio's resolution — a zone can be full width and still far too short. On an 800×480 radio it needs about 443 px of height. It keeps tracking the flight while it shows this, so if you open that widget in EdgeTX's Full screen mode later, the arm state, timer, home distance, trip and last-known position are all there.
 
-   > **If you see `GPSQR — unsupported screen size`**, your radio's panel is not one of the three in the table above, and no Screens setting will change that.
+   > **If you see `GPSQR — unsupported screen size`**, your radio's panel is not one of the four in the table above, and no Screens setting will change that.
 
 4. **Rebuild the sensor list.** Go to **Model → Telemetry** and use **Delete all**. Then run **Discover new** sensors with the model powered on and the link up, leaving it a few seconds so the slower frames (e.g. GPS) are seen too. Once they are all listed, **reboot the radio**.
 
@@ -244,6 +246,8 @@ ArduPilot support was contributed by **Keith Luneau** ([@keithluneau](https://gi
 
 The 480×320 layout was measured on real TX15 hardware by **[@pdejan](https://github.com/pdejan)**, which is what turned that panel from a reasoned guess into a tested one.
 
+The 320×240 layout was confirmed on a real HelloRadioSky V12 Max by **[@szkocot](https://github.com/szkocot)**, legibility and QR scanning included.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -252,7 +256,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Tags
 
-**Radios** — RadioMaster TX16S, GX15, TX16S MK2, TX16S MK3, Jumper T16, T18, T15, T22, TX15, FrSky X10, X10 Express, X12S, Horus, Flysky PL18, PL18EV, PL18U, ST16, F16, V16, C14 · 800×480, 480×272, 480×320 color LCD
+**Radios** — RadioMaster TX16S, GX15, TX16S MK2, TX16S MK3, Jumper T16, T18, T15, T22, TX15, FrSky X10, X10 Express, X12S, Horus, Flysky PL18, PL18EV, PL18U, ST16, PA01, HelloRadioSky V12, V12 Max, F16, V16, C14 · 800×480, 480×272, 480×320, 320×240 color LCD
 
 **Firmware & link** — EdgeTX, EdgeTX widget, color-radio widget, Lua widget, Lua 5.3, CRSF, ELRS, ExpressLRS, Betaflight, iNAV, ArduPilot, ArduCopter, ArduPlane, flight controller telemetry
 
